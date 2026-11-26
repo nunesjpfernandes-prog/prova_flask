@@ -59,3 +59,7 @@ class Post(db.Model):
         db.String(255),
         nullable=True
     )
+    author = db.relationship(
+        "User",
+        backref="posts"
+    )
