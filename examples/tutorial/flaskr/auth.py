@@ -10,8 +10,11 @@ from flask import session
 from flask import url_for
 from werkzeug.security import check_password_hash
 from werkzeug.security import generate_password_hash
+from .models import User
+from .models import db
 
 from .db import get_db
+
 
 bp = Blueprint("auth", __name__, url_prefix="/auth")
 
@@ -53,7 +56,6 @@ def register():
     if request.method == "POST":
         username = request.form["username"]
         password = request.form["password"]
-        db = get_db()
         error = None
 
         if not username:
@@ -63,15 +65,17 @@ def register():
 
         if error is None:
             try:
-                db.execute(
-                    "INSERT INTO user (username, password) VALUES (?, ?)",
-                    (username, generate_password_hash(password)),
+                novo_usuario = User(
+                username=username,
+                password=generate_password_hash(password)
                 )
-                db.commit()
-            except db.IntegrityError:
-                # The username was already taken, which caused the
-                # commit to fail. Show a validation error.
-                error = f"User {username} is already registered."
+
+                db.session.add(novo_usuario)
+                db.session.commit()
+                
+            except Exception as e:
+                error = str(e)
+                
             else:
                 # Success, go to the login page.
                 return redirect(url_for("auth.login"))
