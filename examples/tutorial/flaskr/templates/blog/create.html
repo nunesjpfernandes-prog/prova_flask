@@ -5,13 +5,68 @@
 {% endblock %}
 
 {% block content %}
-  <form method="post" enctype="multipart/form-data">
-    <label for="title">Title</label>
-    <input name="title" id="title" value="{{ request.form['title'] }}" required>
-    <label for="body">Body</label>
-    <textarea name="body" id="body">{{ request.form['body'] }}</textarea>
-    <label for="imagem_post">Imagem</label>
-    <input type="file" name="imagem_post" id="imagem_post">
-    <input type="submit" value="Save">
-  </form>
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <h3 class="card-title mb-4">
+                    Novo Post
+                </h3>
+
+                <form method="post" enctype="multipart/form-data">
+
+                    <div class="mb-3">
+                        <label for="title" class="form-label">
+                            Título
+                        </label>
+
+                        <input
+                            class="form-control"
+                            name="title"
+                            id="title"
+                            value="{{ request.form['title'] }}"
+                            required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="body" class="form-label">
+                            Conteúdo
+                        </label>
+
+                        <textarea
+                            class="form-control"
+                            name="body"
+                            id="body"
+                            rows="6">{{ request.form['body'] }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="imagem_post" class="form-label">
+                            Imagem
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="file"
+                            name="imagem_post"
+                            id="imagem_post">
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-success">
+                        Salvar Post
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
 {% endblock %}

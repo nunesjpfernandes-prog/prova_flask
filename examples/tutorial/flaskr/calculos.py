@@ -29,14 +29,17 @@ def painel():
     if request.method == "POST":
 
         salario = float(request.form["salario"])
-        meses = int(request.form["meses"])
 
         resultado_irpf = calcular_irpf(salario)
 
-        resultado_rescisao = calcular_rescisao(
-            salario,
-            meses
-        )
+        if "meses" in request.form and request.form["meses"]:
+
+            meses = int(request.form["meses"])
+
+            resultado_rescisao = calcular_rescisao(
+                salario,
+                meses
+            )
 
     return render_template(
         "calculos/index.html",

@@ -5,16 +5,68 @@
 {% endblock %}
 
 {% block content %}
-  <form method="post" enctype="multipart/form-data">
-    <label for="username">Username</label>
-    <input name="username" id="username" required>
+  <div class="row justify-content-center">
+    <div class="col-md-6">
 
-    <label for="password">Password</label>
-    <input type="password" name="password" id="password" required>
+        <div class="card shadow-sm">
 
-    <label for="avatar">Avatar</label>
-    <input type="file" name="avatar" id="avatar">
+            <div class="card-body">
 
-    <input type="submit" value="Register">
-</form>
+                <h3 class="card-title mb-4">
+                    Criar Conta
+                </h3>
+
+                <form method="post" enctype="multipart/form-data">
+
+                    <div class="mb-3">
+                        <label for="username" class="form-label">
+                            Username
+                        </label>
+
+                        <input
+                            class="form-control"
+                            name="username"
+                            id="username"
+                            required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">
+                            Password
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="password"
+                            name="password"
+                            id="password"
+                            required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="avatar" class="form-label">
+                            Avatar
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="file"
+                            name="avatar"
+                            id="avatar">
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary">
+                        Register
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
 {% endblock %}

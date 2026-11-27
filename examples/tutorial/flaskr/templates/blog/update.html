@@ -5,17 +5,81 @@
 {% endblock %}
 
 {% block content %}
-  <form method="post" enctype="multipart/form-data">
-    <label for="title">Title</label>
-    <input name="title" id="title" value="{{ request.form['title'] or post['title'] }}" required>
-    <label for="body">Body</label>
-    <textarea name="body" id="body">{{ request.form['body'] or post['body'] }}</textarea>
-    <label for="imagem_post">Nova Imagem</label>
-    <input type="file" name="imagem_post" id="imagem_post">
-    <input type="submit" value="Save">
-  </form>
-  <hr>
-  <form action="{{ url_for('blog.delete', id=post['id']) }}" method="post">
-    <input class="danger" type="submit" value="Delete" onclick="return confirm('Are you sure?');">
-  </form>
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <h3 class="card-title mb-4">
+                    Editar Post
+                </h3>
+
+                <form method="post" enctype="multipart/form-data">
+
+                    <div class="mb-3">
+                        <label for="title" class="form-label">
+                            Título
+                        </label>
+
+                        <input
+                            class="form-control"
+                            name="title"
+                            id="title"
+                            value="{{ request.form['title'] or post.title }}"
+                            required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="body" class="form-label">
+                            Conteúdo
+                        </label>
+
+                        <textarea
+                            class="form-control"
+                            name="body"
+                            id="body"
+                            rows="6">{{ request.form['body'] or post.body }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="imagem_post" class="form-label">
+                            Nova Imagem
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="file"
+                            name="imagem_post"
+                            id="imagem_post">
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-warning">
+                        Salvar Alterações
+                    </button>
+
+                </form>
+
+                <hr>
+
+                <form action="{{ url_for('blog.delete', id=post.id) }}"
+                      method="post">
+
+                    <input
+                        class="btn btn-danger"
+                        type="submit"
+                        value="Excluir Post"
+                        onclick="return confirm('Tem certeza que deseja excluir este post?')">
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
 {% endblock %}

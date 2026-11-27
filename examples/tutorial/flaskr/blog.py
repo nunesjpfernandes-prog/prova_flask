@@ -19,8 +19,6 @@ from werkzeug.utils import secure_filename
 
 bp = Blueprint("blog", __name__)
 
-
-@bp.route("/")
 @bp.route("/")
 def index():
     posts = Post.query.order_by(

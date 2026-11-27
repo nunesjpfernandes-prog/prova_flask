@@ -16,9 +16,6 @@ from werkzeug.utils import secure_filename
 from .models import User
 from .models import db
 
-from .db import get_db
-
-
 bp = Blueprint("auth", __name__, url_prefix="/auth")
 
 
@@ -78,24 +75,24 @@ def register():
             )
 
         if error is None:
+
             try:
                 novo_usuario = User(
-                username=username,
-                password=generate_password_hash(password),
-                avatar=filename
-)
+                    username=username,
+                    password=generate_password_hash(password),
+                    avatar=filename
+                )
 
                 db.session.add(novo_usuario)
                 db.session.commit()
-                
+
             except Exception as e:
                 error = str(e)
-                
+
             else:
-                # Success, go to the login page.
                 return redirect(url_for("auth.login"))
 
-        flash(error)
+                flash(error)
 
     return render_template("auth/register.html")
 
