@@ -97,6 +97,8 @@ def update(id):
     if request.method == "POST":
         title = request.form["title"]
         body = request.form["body"]
+        imagem = request.files["imagem_post"]
+        filename = None
         error = None
 
         if not title:
@@ -105,6 +107,18 @@ def update(id):
         if error is not None:
             flash(error)
         else:
+            if imagem and imagem.filename:
+                filename = secure_filename(imagem.filename)
+
+                imagem.save(
+                    os.path.join(
+                        current_app.static_folder,
+                        "uploads",
+                        filename
+                    )
+                )
+
+                post.imagem_post = filename
             post.title = title
             post.body = body
 

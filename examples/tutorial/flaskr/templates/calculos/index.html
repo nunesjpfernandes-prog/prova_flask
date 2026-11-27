@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block header %}
+<h1>{% block title %}Calculadora{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+
+<form method="post">
+
+    <label>Salário</label>
+    <input
+        type="number"
+        step="0.01"
+        name="salario"
+        required>
+
+    <label>Meses Trabalhados</label>
+    <input
+        type="number"
+        name="meses"
+        required>
+
+    <input type="submit" value="Calcular">
+
+</form>
+
+{% if resultado_irpf is not none %}
+    <h3>IRPF: R$ {{ resultado_irpf }}</h3>
+{% endif %}
+
+{% if resultado_rescisao is not none %}
+    <h3>13º proporcional: R$ {{ resultado_rescisao }}</h3>
+{% endif %}
+
+{% endblock %}
