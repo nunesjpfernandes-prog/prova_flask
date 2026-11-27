@@ -1,4 +1,5 @@
 import functools
+import os
 
 from flask import Blueprint
 from flask import flash
@@ -8,8 +9,10 @@ from flask import render_template
 from flask import request
 from flask import session
 from flask import url_for
+from flask import current_app
 from werkzeug.security import check_password_hash
 from werkzeug.security import generate_password_hash
+from werkzeug.utils import secure_filename
 from .models import User
 from .models import db
 
@@ -54,6 +57,8 @@ def register():
     if request.method == "POST":
         username = request.form["username"]
         password = request.form["password"]
+        avatar = request.files["avatar"]
+        filename = None
         error = None
 
         if not username:
@@ -61,12 +66,24 @@ def register():
         elif not password:
             error = "Password is required."
 
+        if avatar and avatar.filename:
+            filename = secure_filename(avatar.filename)
+
+            avatar.save(
+                os.path.join(
+                    current_app.static_folder,
+                    "uploads",
+                    filename
+                )
+            )
+
         if error is None:
             try:
                 novo_usuario = User(
                 username=username,
-                password=generate_password_hash(password)
-                )
+                password=generate_password_hash(password),
+                avatar=filename
+)
 
                 db.session.add(novo_usuario)
                 db.session.commit()
