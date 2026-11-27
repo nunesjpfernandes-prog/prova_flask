@@ -12,6 +12,11 @@ from .auth import login_required
 from .models import Post
 from .models import db
 
+import os
+
+from flask import current_app
+from werkzeug.utils import secure_filename
+
 bp = Blueprint("blog", __name__)
 
 
@@ -46,6 +51,8 @@ def create():
     if request.method == "POST":
         title = request.form["title"]
         body = request.form["body"]
+        imagem = request.files["imagem_post"]
+        filename = None
         error = None
 
         if not title:
@@ -53,11 +60,25 @@ def create():
 
         if error is not None:
             flash(error)
+
         else:
+            
+            if imagem and imagem.filename:
+                filename = secure_filename(imagem.filename)
+
+                imagem.save(
+                    os.path.join(
+                        current_app.static_folder,
+                        "uploads",
+                        filename
+                    )
+                )
+
             novo_post = Post(
                 title=title,
                 body=body,
-                author_id=g.user.id
+                author_id=g.user.id,
+                imagem_post=filename
             )
 
             db.session.add(novo_post)
